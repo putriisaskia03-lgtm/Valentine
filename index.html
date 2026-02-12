@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Poppins', system-ui, sans-serif;
+    background: #e63946;
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* FLOATING HEART */
+.floating-heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 22px;
+    animation: floatUp linear infinite;
+    opacity: 0.9;
+    z-index: 1;
+}
+@keyframes floatUp {
+    to { transform: translateY(-110vh); }
+}
+
+/* CONTENT */
+.container { padding: 24px; }
+
+.title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-top: 30px;
+    animation: bounce 1.5s infinite;
+}
+@keyframes bounce {
+    50% { transform: translateY(-10px); }
+}
+
+.card {
+    background: rgba(255,255,255,0.18);
+    border-radius: 22px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.btn {
+    background: white;
+    color: #e63946;
+    border: none;
+    border-radius: 999px;
+    padding: 14px 22px;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 8px;
+    cursor: pointer;
+}
+
+/* POPUP */
+.popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+.popup.active { display: flex; }
+
+.popup-box {
+    background: white;
+    color: #e63946;
+    width: 90%;
+    max-width: 340px;
+    border-radius: 25px;
+    padding: 20px;
+    animation: pop 0.4s ease;
+    position: relative;
+}
+@keyframes pop {
+    from { transform: scale(0.6); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* GAME */
+#gameArea {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    background: #ffd6da;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.game-heart {
+    position: absolute;
+    font-size: 30px;
+    cursor: pointer;
+    top: -40px;
+    animation: fall 2.5s linear forwards;
+    z-index: 10;
+}
+@keyframes fall {
+    to { top: 240px; }
+}
+
+/* NO BUTTON */
+#noBtn { position: absolute; }
+
+/* BIG HEART */
+#bigHeart {
+    font-size: 60px;
+    cursor: pointer;
+    transition: transform 0.4s ease;
+}
+.boom {
+    transform: scale(4);
+    opacity: 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="title">❤️ Valentine buat sayang ❤️</div>
+
+    <div class="card">
+        Hai kamu 😆💕  
+        Website Valentine khusus buat kamu  
+        yang lucu, merah, penuh love 🤭
+    </div>
+
+    <div class="card">
+        <button class="btn" onclick="openPopup('questionPopup')">💌 Special Question</button>
+        <button class="btn" onclick="openPopup('quizPopup')">❓ Mini Quiz</button>
+        <button class="btn" onclick="openPopup('finalPopup')">💖 Surprise</button>
+        <button class="btn" onclick="openPopup('gamePopup')">🎮 Tangkap Hati</button>
+    </div>
+</div>
+
+<!-- QUESTION -->
+<div class="popup" id="questionPopup">
+    <div class="popup-box">
+        <h2>Sayang…</h2>
+        <p>Will you be my Valentine? 😆❤️</p>
+        <button class="btn" onclick="yesAnswer()">YES 💕</button>
+        <button class="btn" id="noBtn">NO 😝</button>
+        <!-- <button class="btn" onclick="closePopup('questionPopup')">⬅ Back</button> -->
+    </div>
+</div>
+
+<!-- QUIZ -->
+<div class="popup" id="quizPopup">
+    <div class="popup-box">
+        <h3>Hope you still remember when we first meet?</h3>
+        <input id="quizInput" type="text" style="width:100%;padding:10px;border-radius:12px;border:1px solid #ccc">
+        <button class="btn" onclick="quizAnswer()">Confirm</button>
+        <p id="quizResult"></p>
+        <button class="btn" onclick="closePopup('quizPopup')">⬅ Back</button>
+    </div>
+</div>
+
+<!-- SURPRISE -->
+<div class="popup" id="finalPopup">
+    <div class="popup-box">
+        <p>
+            Thank you for remembering me and always be there!  
+            I can not wait to see you again sayang,  
+            waiting for u day by day!  
+            <b>Happy Valentine my dear</b>
+        </p>
+        <p><b>love you so much</b></p>
+
+        <div id="bigHeart">❤️</div>
+        <small>click me</small><br>
+        <button class="btn" onclick="closePopup('finalPopup')">⬅ Back</button>
+    </div>
+</div>
+
+<!-- GAME -->
+<div class="popup" id="gamePopup">
+    <div class="popup-box">
+        <h3>🎮 Tangkap 7 Hati Sheryl</h3>
+        <p>Skor: <span id="score">0</span></p>
+        <div id="gameArea"></div>
+        <button class="btn" onclick="backFromGame()">⬅ Back</button>
+    </div>
+</div>
+
+<script>
+/* FLOAT HEART BG */
+setInterval(() => {
+    const h = document.createElement('div');
+    h.className = 'floating-heart';
+    h.innerText = '❤️';
+    h.style.left = Math.random()*100+'vw';
+    h.style.animationDuration = (Math.random()*3+4)+'s';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),7000);
+},400);
+
+/* POPUP */
+function openPopup(id){document.getElementById(id).classList.add('active')}
+function closePopup(id){document.getElementById(id).classList.remove('active')}
+
+/* QUESTION */
+function yesAnswer(){
+    alert('YEAY 💕 Aku tau kamu pilih YES 😆❤️');
+    closePopup('questionPopup');
+}
+noBtn.onmouseover=()=>{
+    noBtn.style.left=Math.random()*70+'%';
+    noBtn.style.top=Math.random()*70+'%';
+}
+
+/* QUIZ */
+function quizAnswer(){
+    document.getElementById('quizResult').innerText="thank you so much sayang!";
+}
+
+/* GAME */
+let score=0;
+const scoreEl=document.getElementById('score');
+const gameArea=document.getElementById('gameArea');
+const gamePopup=document.getElementById('gamePopup');
+
+function spawnGameHeart(){
+    if(!gamePopup.classList.contains('active'))return;
+    const h=document.createElement('div');
+    h.className='game-heart';
+    h.innerText='💖';
+    h.style.left=Math.random()*85+'%';
+
+    h.onclick=()=>{
+        score++;
+        scoreEl.innerText=score;
+        h.remove();
+        if(score===7){
+            alert('💘 YEAY! KAMU BERHASIL MENANGKAP HATIKUU 😆❤️');
+        }
+    };
+
+    gameArea.appendChild(h);
+    setTimeout(()=>h.remove(),2600);
+}
+setInterval(spawnGameHeart,600);
+
+function backFromGame(){
+    closePopup('gamePopup');
+    score=0;
+    scoreEl.innerText=0;
+    gameArea.innerHTML='';
+}
+
+/* BIG HEART BOOM */
+const bigHeart=document.getElementById('bigHeart');
+bigHeart.onclick=()=>{
+    bigHeart.classList.add('boom');
+    setTimeout(()=>{
+        bigHeart.classList.remove('boom');
+    },500);
+};
+</script>
+
+</body>
+</html>
